@@ -426,13 +426,17 @@ checksum = "d2c81fb5260e37854d09d5c87183309fd8c555b75289427884b25660bc87a85e"
 
 [[package]]
 name = "generator"
-version = "0.8.17"
+version = "0.8.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fea034181078c31c063a33da129bf8e36b8f9fbcf1441f5136e9c627a4c99a4"
+checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
 dependencies = [
+ "cc",
+ "cfg-if",
  "libc",
  "log",
- "windows-link 0.101.0",
+ "rustversion",
+ "windows-link",
+ "windows-result",
 ]
 
 [[package]]
@@ -533,9 +537,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "linalg-traits"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1f164a2eda28a71bb24eef8bff1952b1130684c270efa31e7625f994162e920"
+checksum = "81e75f516fefe92d736015a2299548d882ce6a72c82b99d1cdd97b7e09bfbe9c"
 dependencies = [
  "approx",
  "faer",
@@ -791,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "numdiff"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "faer",
  "faer-traits",
@@ -803,9 +807,9 @@ dependencies = [
 
 [[package]]
 name = "numtest"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2a57b2192d946b21c6599e02bfe072053bdaf40c97c655a20e74928c1b03ae8"
+checksum = "c4b4fc7af556e073cf4428f4b6f300e82ca801d4a6be3ff48d023d532e45a477"
 
 [[package]]
 name = "object"
@@ -1405,10 +1409,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
-name = "windows-link"
-version = "0.101.0"
+name = "windows-result"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
+dependencies = [
+ "windows-link",
+]
 
 [[package]]
 name = "windows-sys"
@@ -1431,7 +1438,7 @@ version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
- "windows-link 0.2.1",
+ "windows-link",
 ]
 
 [[package]]

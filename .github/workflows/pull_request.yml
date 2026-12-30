@@ -9,6 +9,11 @@ on:
       - synchronize # Default trigger that we need to manually reset.
       - ready_for_review  # Trigger CI when pull request is marked as ready.
 
+# Cancel running pipelines if a new one is started.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CARGO_TERM_COLOR: always  # Color cargo commands and output.
   RUST_BACKTRACE: "1" # Print a stack backstrace when a panic occurs.

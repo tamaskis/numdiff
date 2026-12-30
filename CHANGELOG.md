@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+1. Added `rust-version = "1.90"` to `Cargo.toml` to specify the minimum supported Rust version.
+1. Updated `linalg-traits` dependency from `0.23.0` to `0.24.0`.
+1. Updated `numtest` dev dependency from `0.8.0` to `0.9.0`.
+
 ## 0.13.0
 
 1. Updated `linalg-traits` dependency from `0.22.0` to `0.23.0`.

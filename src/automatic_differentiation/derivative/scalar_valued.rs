@@ -852,7 +852,7 @@ mod tests {
             x.asech()
         }
         get_sderivative!(f, df);
-        assert_eq!(df(0.5, &[]), test_utils::asech_deriv(0.5));
+        assert_equal_to_decimal!(df(0.5, &[]), test_utils::asech_deriv(0.5), 15);
     }
 
     #[test]

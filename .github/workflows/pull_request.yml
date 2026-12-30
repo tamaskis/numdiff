@@ -15,6 +15,9 @@ env:
   RUSTFLAGS: "-Dwarnings"   # Fail on `rustc` warnings.
   RUSTDOCFLAGS: "-Dwarnings" # Fail on `rustdoc` warnings.
 
+permissions:
+  contents: read  # Only allow reading this repo's code.
+
 jobs:        
   test_lint_format_deps_docs_publish:
     name: Test, lint, format, deps, docs, and publishing dry run
@@ -49,6 +52,7 @@ jobs:
       - name: Test (all features) # Test with all features using dependencies from committed lock file.
         run: cargo test --workspace --locked --all-features
       - name: Test (each feature in isolation) # Test with each feature enabled one-by-one.
+        if: ${{ steps.features.outputs.list != '' }}
         run: |
           while IFS= read -r feature; do
             set -x
@@ -60,6 +64,7 @@ jobs:
       - name: Lint (all features)  # Lint using Clippy with all features.
         run: cargo clippy --workspace --no-deps --all-targets --all-features -- -D warnings  
       - name: Lint (each feature in isolation) # Lint with each feature enabled one-by-one.
+        if: ${{ steps.features.outputs.list != '' }}
         run: |
           while IFS= read -r feature; do
             set -x
@@ -77,7 +82,7 @@ jobs:
             set +x
           done <<< '${{ steps.examples.outputs.list }}'
       - name: Examples (each feature in isolation) # Run examples with each feature enabled one-by-one.
-        if: ${{ steps.examples.outputs.list != '' }}
+        if: ${{ steps.examples.outputs.list != '' && steps.features.outputs.list != '' }}
         run: |
           while IFS= read -r feature; do
             while IFS= read -r example; do
@@ -96,8 +101,10 @@ jobs:
           done <<< '${{ steps.examples.outputs.list }}'
       - name: Format # Check formatting.
         run: cargo fmt -- --check
-      - name: Dependency check # Check for unused or missing dependencies.
-        uses: bnjbvr/cargo-machete@v0.9.2
+      - name: Dependency check # Check for unused dependencies.
+        uses: bnjbvr/cargo-machete@v0.10.1
+      - name: Clean up dependency check # Remove files cargo-machete leaves in the working directory.
+        run: rm -rf cargo-machete*
       - name: Docs  # Ensure that docs can be generated for this crate.
         run: cargo doc --workspace --no-deps --all-features
       - name: Publishing dry run  # Ensure that this crate can be published.
@@ -105,10 +112,16 @@ jobs:
           # Run cargo publish --dry-run and capture output.
           set +e
           DRY_RUN_OUTPUT=$(cargo publish --dry-run --all-features 2>&1)
+          DRY_RUN_STATUS=$?
           set -e
 
           # Print out full dry run output.
           echo "$DRY_RUN_OUTPUT"
+
+          # Fail the job if the dry run itself failed.
+          if [ "$DRY_RUN_STATUS" -ne 0 ]; then
+            exit "$DRY_RUN_STATUS"
+          fi
 
           # Filter out the final warning printed for all dry runs.
           FILTERED_OUTPUT=$(echo "$DRY_RUN_OUTPUT" | grep -v "aborting upload due to dry run" \

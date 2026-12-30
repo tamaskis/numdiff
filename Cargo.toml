@@ -1,20 +1,20 @@
 [package]
 name = "numdiff"
-version = "0.12.0"
+version = "0.13.0"
 authors = ["Tamas Kis"]
 edition = "2024"
 description = "Numerical differentiation via forward-mode automatic differentiation and finite difference approximations."
+keywords = ["numerical", "differentiation", "finite-difference", "forward-mode", "autodiff"]
+categories = ["mathematics", "science"]
 documentation = "https://docs.rs/numdiff"
 repository = "https://github.com/tamaskis/numdiff"
 license = "MIT OR Apache-2.0"
-keywords = ["numerical", "differentiation", "finite-difference", "forward-mode", "autodiff"]
-categories = ["mathematics", "science"]
 
 exclude = [".gitignore", ".github/", ".vscode/", "Cargo.lock", "book/"]
 
 [package.metadata.docs.rs]
-rustdoc-args = [ "--html-in-header", "src/docs-header.html" ]
 all-features = true
+rustdoc-args = [ "--html-in-header", "src/docs-header.html" ]
 
 [features]
 faer = [
@@ -32,14 +32,14 @@ ndarray = [
 ]
 
 [dependencies]
-linalg-traits = "0.22.0"
+linalg-traits = "0.23.0"
 faer = { version = "0.24.4", optional = true }
 faer-traits = { version = "0.24.0", optional = true }
 nalgebra = { version = "0.35.0", optional = true }
 ndarray = { version = "0.17.2", optional = true }
 
 [dev-dependencies]
-numtest = "0.7.0"
+numtest = "0.8.0"
 
 # These are only used in documentation examples, so cargo-machete can't detect their usage.
 [package.metadata.cargo-machete]

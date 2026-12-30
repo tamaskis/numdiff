@@ -503,6 +503,7 @@ impl RealFieldBase for HyperDual {
 }
 
 #[cfg(test)]
+#[allow(clippy::unreadable_literal)]
 mod tests {
     use super::*;
     use crate::test_utils::assert_hyper_dual_close;

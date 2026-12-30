@@ -44,6 +44,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::unreadable_literal)]
     fn test_f64_rhs_ops() {
         assert_f64_rhs_ops(
             HyperDual::new(2.0, 5.0, 4.0, -6.0),

@@ -427,6 +427,7 @@ impl RealFieldBase for Dual {
 }
 
 #[cfg(test)]
+#[allow(clippy::unreadable_literal)]
 mod tests {
     use super::*;
     use numtest::*;
@@ -814,7 +815,11 @@ mod tests {
 
     #[test]
     fn test_acosh() {
-        assert_eq!(Dual::new(1.0, 2.0)._cosh()._acosh(), Dual::new(1.0, 2.0));
+        assert_equal_to_decimal!(
+            Dual::new(1.0, 2.0)._cosh()._acosh(),
+            Dual::new(1.0, 2.0),
+            15
+        );
     }
 
     #[test]

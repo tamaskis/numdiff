@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+
+1. Updated `linalg-traits` dependency from `0.22.0` to `0.23.0`.
+1. Updated `numtest` dev dependency from `0.7.0` to `0.8.0`.
+
 ## 0.12.0
 
 1. Updated `linalg-traits` dependency from `0.20.0` to `0.22.0`.

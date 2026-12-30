@@ -237,12 +237,9 @@
 //! [`central_difference::jacobian()` - Example Passing Runtime Parameters](fn@central_difference::jacobian#example-passing-runtime-parameters)
 
 // Linter setup.
-#![warn(missing_docs, warnings, clippy::all, clippy::pedantic, clippy::cargo)]
-#![allow(
-    clippy::float_cmp,
-    clippy::multiple_crate_versions,
-    clippy::unreadable_literal
-)]
+#![warn(missing_docs, clippy::all, clippy::pedantic, clippy::cargo)]
+#![deny(rustdoc::broken_intra_doc_links)]
+#![allow(clippy::multiple_crate_versions)]
 
 // Module declarations.
 mod automatic_differentiation;
